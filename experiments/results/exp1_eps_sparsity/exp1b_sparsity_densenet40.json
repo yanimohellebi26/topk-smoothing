@@ -1,0 +1,174 @@
+{
+  "arch": "densenet40",
+  "B": 3,
+  "dim_L": 100,
+  "by_K": {
+    "3": [
+      {
+        "eps": 0.0001,
+        "avg_nonzero_coords": 2.045,
+        "pct_nonzero_coords": 2.045,
+        "pct_active_samples": 97.375,
+        "dim_L": 100
+      },
+      {
+        "eps": 0.001,
+        "avg_nonzero_coords": 2.290625,
+        "pct_nonzero_coords": 2.290625,
+        "pct_active_samples": 97.34375,
+        "dim_L": 100
+      },
+      {
+        "eps": 0.01,
+        "avg_nonzero_coords": 3.6634375,
+        "pct_nonzero_coords": 3.6634375,
+        "pct_active_samples": 99.09375,
+        "dim_L": 100
+      },
+      {
+        "eps": 0.1,
+        "avg_nonzero_coords": 3.7684375,
+        "pct_nonzero_coords": 3.7684375,
+        "pct_active_samples": 98.78125,
+        "dim_L": 100
+      },
+      {
+        "eps": 1.0,
+        "avg_nonzero_coords": 3.724375,
+        "pct_nonzero_coords": 3.724375,
+        "pct_active_samples": 97.15625,
+        "dim_L": 100
+      },
+      {
+        "eps": 10.0,
+        "avg_nonzero_coords": 3.745625,
+        "pct_nonzero_coords": 3.745625,
+        "pct_active_samples": 96.71875,
+        "dim_L": 100
+      },
+      {
+        "eps": 100.0,
+        "avg_nonzero_coords": 3.75625,
+        "pct_nonzero_coords": 3.75625,
+        "pct_active_samples": 96.71875,
+        "dim_L": 100
+      }
+    ],
+    "5": [
+      {
+        "eps": 0.0001,
+        "avg_nonzero_coords": 1.915,
+        "pct_nonzero_coords": 1.915,
+        "pct_active_samples": 94.40625,
+        "dim_L": 100
+      },
+      {
+        "eps": 0.001,
+        "avg_nonzero_coords": 2.5375,
+        "pct_nonzero_coords": 2.5375,
+        "pct_active_samples": 95.09375,
+        "dim_L": 100
+      },
+      {
+        "eps": 0.01,
+        "avg_nonzero_coords": 3.25125,
+        "pct_nonzero_coords": 3.25125,
+        "pct_active_samples": 94.375,
+        "dim_L": 100
+      },
+      {
+        "eps": 0.1,
+        "avg_nonzero_coords": 3.38625,
+        "pct_nonzero_coords": 3.38625,
+        "pct_active_samples": 95.5625,
+        "dim_L": 100
+      },
+      {
+        "eps": 1.0,
+        "avg_nonzero_coords": 3.681875,
+        "pct_nonzero_coords": 3.681875,
+        "pct_active_samples": 95.34375,
+        "dim_L": 100
+      },
+      {
+        "eps": 10.0,
+        "avg_nonzero_coords": 3.681875,
+        "pct_nonzero_coords": 3.681875,
+        "pct_active_samples": 94.625,
+        "dim_L": 100
+      },
+      {
+        "eps": 100.0,
+        "avg_nonzero_coords": 3.6428125,
+        "pct_nonzero_coords": 3.6428125,
+        "pct_active_samples": 94.28125,
+        "dim_L": 100
+      }
+    ],
+    "10": [
+      {
+        "eps": 0.0001,
+        "avg_nonzero_coords": 1.854375,
+        "pct_nonzero_coords": 1.854375,
+        "pct_active_samples": 91.6875,
+        "dim_L": 100
+      },
+      {
+        "eps": 0.001,
+        "avg_nonzero_coords": 2.0090625,
+        "pct_nonzero_coords": 2.0090625,
+        "pct_active_samples": 90.4375,
+        "dim_L": 100
+      },
+      {
+        "eps": 0.01,
+        "avg_nonzero_coords": 2.7553125,
+        "pct_nonzero_coords": 2.7553125,
+        "pct_active_samples": 90.46875,
+        "dim_L": 100
+      },
+      {
+        "eps": 0.1,
+        "avg_nonzero_coords": 3.3328125,
+        "pct_nonzero_coords": 3.3328125,
+        "pct_active_samples": 91.5,
+        "dim_L": 100
+      },
+      {
+        "eps": 1.0,
+        "avg_nonzero_coords": 3.4928125,
+        "pct_nonzero_coords": 3.4928125,
+        "pct_active_samples": 90.25,
+        "dim_L": 100
+      },
+      {
+        "eps": 10.0,
+        "avg_nonzero_coords": 3.5371875,
+        "pct_nonzero_coords": 3.5371875,
+        "pct_active_samples": 90.4375,
+        "dim_L": 100
+      },
+      {
+        "eps": 100.0,
+        "avg_nonzero_coords": 3.57125,
+        "pct_nonzero_coords": 3.57125,
+        "pct_active_samples": 91.25,
+        "dim_L": 100
+      }
+    ]
+  },
+  "baselines": {
+    "ce": {
+      "avg_nonzero_coords": 99.7671875,
+      "pct_nonzero_coords": 99.7671875,
+      "pct_active_samples": 100.0,
+      "dim_L": 100
+    },
+    "berrada_K5": {
+      "avg_nonzero_coords": 99.95390625,
+      "pct_nonzero_coords": 99.95390625,
+      "pct_active_samples": 100.0,
+      "dim_L": 100
+    }
+  }
+}

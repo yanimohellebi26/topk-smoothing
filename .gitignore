@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# CIFAR-100 : téléchargé automatiquement par torchvision au premier lancement
+experiments/data/
+
+# Fichiers auxiliaires LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Documents de travail gardés en local
+2202.02193v2.pdf
+analyse_topk_smoothing.*
+atlas_visuel_ml_topk.*
+notions_fondamentales_ml_topk.*
+rapport_experimental_topk.*
+figs_atlas/

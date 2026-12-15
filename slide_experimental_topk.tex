@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[paperwidth=33.867cm, paperheight=19.05cm, margin=0.45cm]{geometry}
+\usepackage[most]{tcolorbox}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{navy}{HTML}{1B365D}
+\definecolor{navylight}{HTML}{EEF2F7}
+\definecolor{tealc}{HTML}{0F766E}
+\definecolor{amberc}{HTML}{B45309}
+\definecolor{crimsonc}{HTML}{BE123C}
+\definecolor{violetc}{HTML}{6D28D9}
+\definecolor{slatec}{HTML}{334155}
+\definecolor{bgslide}{HTML}{F8FAFC}
+
+\pagecolor{bgslide}
+
+\newtcolorbox{expcard}[2]{
+  enhanced,
+  nobeforeafter,
+  colback=white,
+  colframe=#1,
+  boxrule=1.0pt,
+  toprule=2.6pt,
+  arc=5pt,
+  left=7pt, right=7pt, top=5pt, bottom=4.5pt,
+  title={\fontsize{11.2}{12.5}\selectfont\bfseries #2},
+  coltitle=white,
+  colbacktitle=#1,
+  toptitle=3.8pt, bottomtitle=3.8pt, lefttitle=8pt,
+  boxsep=1.2pt,
+  height=6.92cm,
+}
+
+\begin{document}
+
+% ==================== BANDEAU TITRE (1.60 cm) ====================
+\begin{tcolorbox}[
+  enhanced, nobeforeafter, colback=navy, colframe=navy, arc=6pt,
+  left=13pt, right=13pt, top=6pt, bottom=6pt, boxsep=1pt, width=\linewidth
+]
+  \begin{minipage}[c]{0.68\linewidth}
+    {\fontsize{16.5}{18.5}\selectfont\bfseries\color{white} Reproduction expérimentale \& ablations critiques --- Garcin et al.\ (ICML 2022)}\\[3pt]
+    {\fontsize{10.0}{11.5}\selectfont\color{navylight}\itshape Stochastic smoothing of the top-$K$ calibrated hinge loss \;|\; 4 expériences GPU + 4 ablations M2 + erratum Berrada Table~1 corrigé}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.31\linewidth}
+    \raggedleft
+    {\fontsize{9.6}{12.2}\selectfont\color{white}
+      \textbf{GPU :} NVIDIA RTX 4070 (PyTorch CUDA, \texttt{bf16})\\
+      \textbf{Modèles :} DenseNet-BC 40-40 \& ResNet-32\\
+      \textbf{Données :} CIFAR-100 \& CIFAR-100-LT ($\mathrm{IF}=100$)
+    }
+  \end{minipage}
+\end{tcolorbox}
+
+\vspace{0.20cm}
+
+% ==================== RANGÉE 1 : EXP 1 & EXP 2 ====================
+\noindent
+\begin{minipage}[t]{0.493\linewidth}
+  \begin{expcard}{navy}{1. Transition de phase en $\epsilon$ (Table 2) \& Parcimonie (Fig.\ 2)}
+    \centering
+    \includegraphics[width=0.985\linewidth, height=4.68cm, keepaspectratio]{experiments/results/figs_slide/s1_eps_sparsity.pdf}\\[3pt]
+    {\fontsize{9.5}{11.4}\selectfont\color{slatec}\raggedright
+      \textbf{\color{tealc}$\checkmark$ Validé :} échec sans bruit ($6{,}4\%$), saut brutal \textbf{+72\,pts} dès $\epsilon \ge 10^{-1}$ (pic $87{,}9\%$) tout en gardant un gradient ultra-parcimonieux (\textbf{$\le 3{,}8/100$} coords actives sur DenseNet 40-40).\par}
+  \end{expcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.493\linewidth}
+  \begin{expcard}{tealc}{2. Coût plat en $K$ (Fig.\ 3, DenseNet 40-40) \& Insensibilité à $B$ (Table 3)}
+    \centering
+    \includegraphics[width=0.985\linewidth, height=4.68cm, keepaspectratio]{experiments/results/figs_slide/s2_timing_B.pdf}\\[3pt]
+    {\fontsize{9.5}{11.4}\selectfont\color{slatec}\raggedright
+      \textbf{\color{tealc}$\checkmark$ Validé :} \textbf{28,4\,s/ép.} constant de $K=5$ à $50$ contre \textbf{49,5\,s} pour Berrada (perte seule \textbf{$\times 112$}) ; même $B=1$ ($\le 2$ coords actives) converge à \textbf{85,6\%} !\par}
+  \end{expcard}
+\end{minipage}
+
+\vspace{0.20cm}
+
+% ==================== RANGÉE 2 : EXP 3 & EXP 4 ====================
+\noindent
+\begin{minipage}[t]{0.493\linewidth}
+  \begin{expcard}{amberc}{3. Robustesse au bruit intra-superclasse CIFAR-100 (Tables 4 \& 7)}
+    \centering
+    \includegraphics[width=0.985\linewidth, height=4.68cm, keepaspectratio]{experiments/results/figs_slide/s3_noise.pdf}\\[3pt]
+    {\fontsize{9.5}{11.4}\selectfont\color{slatec}\raggedright
+      \textbf{\color{amberc}$\triangle$ Nuancé :} $\epsilon$ doit s'adapter au backbone ($0{,}2 \to 1{,}0$ : \textbf{+10,6\,pts}) ; sur 120 ép., $\ell_{\mathrm{CE}}$ sur-apprend ($-2{,}5$\,pts) tandis que Noised reste stable ($-0{,}1$\,pt, \textbf{+2,9\,pts} devant CE).\par}
+  \end{expcard}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.493\linewidth}
+  \begin{expcard}{violetc}{4. Long-tail CIFAR-100-LT ($\mathrm{IF}=100$, 200 ép.) + 4 Ablations M2 (*)}
+    \centering
+    \includegraphics[width=0.985\linewidth, height=4.68cm, keepaspectratio]{experiments/results/figs_slide/s4_longtail.pdf}\\[3pt]
+    {\fontsize{9.5}{11.4}\selectfont\color{slatec}\raggedright
+      \textbf{\color{crimsonc}$\times$ Critique :} Noised bat LDAM ($+2{,}5$\,pts), Gumbel $\approx$ Gauss, Berrada chute ($\|\mathbf{w}\|$ $1{,}26$ vs $2{,}01$), mais \textbf{LDAM-DRW ($68{,}2\%$) \& Logit Adj.\ ($71{,}0\%$)} dominent nettement.\par}
+  \end{expcard}
+\end{minipage}
+
+\vspace{0.18cm}
+
+% ==================== BANDEAU VERDICT FINAL (1.15 cm) ====================
+\begin{tcolorbox}[
+  enhanced, nobeforeafter, colback=navylight, colframe=navy, boxrule=1.0pt, arc=4.5pt,
+  left=12pt, right=12pt, top=5.5pt, bottom=5.5pt, boxsep=1pt, width=\linewidth
+]
+  {\fontsize{10.0}{12.5}\selectfont
+    \textbf{\color{tealc}$\checkmark$ Confirmé :} transition $\epsilon$, parcimonie $<4\%$, coût plat en $K$ ($\times 112$), anti-mémorisation du bruit (120 ép.), bruit Gumbel $\approx$ Gaussien.
+    \quad|\quad
+    \textbf{\color{amberc}$\triangle$ Limite 1 :} $\epsilon$ dépend de l'architecture.
+    \quad|\quad
+    \textbf{\color{crimsonc}$\times$ Limite 2 (Long-Tail) :} omettre \textbf{LDAM-DRW} ($68{,}2\%$) et \textbf{Logit Adj.} ($71{,}0\%$, \textbf{$63{,}4\%$} \emph{few-shot}) surestime le gain en régime déséquilibré \emph{from scratch}.
+  }
+\end{tcolorbox}
+
+\end{document}

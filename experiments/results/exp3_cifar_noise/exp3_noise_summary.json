@@ -1,0 +1,192 @@
+{
+  "arch": "resnet32",
+  "epochs": 45,
+  "results": {
+    "p00": {
+      "noise_prob": 0.0,
+      "methods": {
+        "ce": {
+          "test_top5_mean": 89.33000000000001,
+          "test_top5_std": 0.3394112549695456,
+          "test_top1_mean": 64.765,
+          "test_top1_std": 0.4454772721475217,
+          "val_top5_mean": 89.57,
+          "seeds": [
+            0,
+            1
+          ],
+          "raw_top5": [
+            89.57000000000001,
+            89.09
+          ],
+          "raw_top1": [
+            65.08,
+            64.45
+          ]
+        },
+        "berrada": {
+          "test_top5_mean": 88.385,
+          "test_top5_std": 0.007071067811859044,
+          "test_top1_mean": 55.75,
+          "test_top1_std": 0.7495331880577369,
+          "val_top5_mean": 88.91,
+          "seeds": [
+            0,
+            1
+          ],
+          "raw_top5": [
+            88.38000000000001,
+            88.39
+          ],
+          "raw_top1": [
+            56.279999999999994,
+            55.22
+          ]
+        },
+        "noised_bal": {
+          "test_top5_mean": 87.25999999999999,
+          "test_top5_std": 0.4525483399593908,
+          "test_top1_mean": 54.41,
+          "test_top1_std": 0.3394112549695456,
+          "val_top5_mean": 87.66,
+          "seeds": [
+            0,
+            1
+          ],
+          "raw_top5": [
+            87.58,
+            86.94
+          ],
+          "raw_top1": [
+            54.65,
+            54.169999999999995
+          ]
+        }
+      }
+    },
+    "p02": {
+      "noise_prob": 0.2,
+      "methods": {
+        "ce": {
+          "test_top5_mean": 85.225,
+          "test_top5_std": 0.1060660171779761,
+          "test_top1_mean": 58.855,
+          "test_top1_std": 0.04949747468306355,
+          "val_top5_mean": 86.06,
+          "seeds": [
+            0,
+            1
+          ],
+          "raw_top5": [
+            85.3,
+            85.15
+          ],
+          "raw_top1": [
+            58.81999999999999,
+            58.89
+          ]
+        },
+        "berrada": {
+          "test_top5_mean": 85.38499999999999,
+          "test_top5_std": 0.03535533905932537,
+          "test_top1_mean": 53.32000000000001,
+          "test_top1_std": 0.05656854249491757,
+          "val_top5_mean": 85.68,
+          "seeds": [
+            0,
+            1
+          ],
+          "raw_top5": [
+            85.36,
+            85.41
+          ],
+          "raw_top1": [
+            53.36,
+            53.28000000000001
+          ]
+        },
+        "noised_bal": {
+          "test_top5_mean": 83.44999999999999,
+          "test_top5_std": 0.32526911934580743,
+          "test_top1_mean": 45.55,
+          "test_top1_std": 0.1414213562373065,
+          "val_top5_mean": 83.87,
+          "seeds": [
+            0,
+            1
+          ],
+          "raw_top5": [
+            83.22,
+            83.67999999999999
+          ],
+          "raw_top1": [
+            45.45,
+            45.65
+          ]
+        }
+      }
+    },
+    "p04": {
+      "noise_prob": 0.4,
+      "methods": {
+        "ce": {
+          "test_top5_mean": 82.25,
+          "test_top5_std": 0.028284271247456274,
+          "test_top1_mean": 53.29,
+          "test_top1_std": 0.3535533905932738,
+          "val_top5_mean": 82.42,
+          "seeds": [
+            0,
+            1
+          ],
+          "raw_top5": [
+            82.23,
+            82.27
+          ],
+          "raw_top1": [
+            53.04,
+            53.54
+          ]
+        },
+        "berrada": {
+          "test_top5_mean": 82.73,
+          "test_top5_std": 0.26870057685088483,
+          "test_top1_mean": 48.33,
+          "test_top1_std": 0.07071067811865576,
+          "val_top5_mean": 83.25999999999999,
+          "seeds": [
+            0,
+            1
+          ],
+          "raw_top5": [
+            82.54,
+            82.92
+          ],
+          "raw_top1": [
+            48.38,
+            48.28
+          ]
+        },
+        "noised_bal": {
+          "test_top5_mean": 71.66499999999999,
+          "test_top5_std": 1.7324116139070433,
+          "test_top1_mean": 25.235,
+          "test_top1_std": 1.0253048327204934,
+          "val_top5_mean": 71.75999999999999,
+          "seeds": [
+            0,
+            1
+          ],
+          "raw_top5": [
+            70.44,
+            72.89
+          ],
+          "raw_top1": [
+            24.51,
+            25.96
+          ]
+        }
+      }
+    }
+  }
+}

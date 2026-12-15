@@ -1,0 +1,84 @@
+{
+  "arch": "resnet32",
+  "epochs": 40,
+  "runs": [
+    {
+      "B": 1,
+      "best_val_top5": 85.58,
+      "test_top5": 84.73,
+      "test_top1": 50.23,
+      "avg_epoch_time_s": 3.2861409425735473,
+      "sparsity_ep1": {
+        "avg_nonzero_coords": 1.95859375,
+        "pct_nonzero_coords": 1.95859375,
+        "pct_active_samples": 97.9296875,
+        "dim_L": 100
+      }
+    },
+    {
+      "B": 2,
+      "best_val_top5": 87.3,
+      "test_top5": 86.52,
+      "test_top1": 53.21,
+      "avg_epoch_time_s": 4.885755854845047,
+      "sparsity_ep1": {
+        "avg_nonzero_coords": 2.7310546875,
+        "pct_nonzero_coords": 2.7310546875,
+        "pct_active_samples": 93.076171875,
+        "dim_L": 100
+      }
+    },
+    {
+      "B": 3,
+      "best_val_top5": 87.16000000000001,
+      "test_top5": 86.88,
+      "test_top1": 53.06999999999999,
+      "avg_epoch_time_s": 3.234274846315384,
+      "sparsity_ep1": {
+        "avg_nonzero_coords": 3.753515625,
+        "pct_nonzero_coords": 3.753515625,
+        "pct_active_samples": 96.0546875,
+        "dim_L": 100
+      }
+    },
+    {
+      "B": 5,
+      "best_val_top5": 87.6,
+      "test_top5": 87.39,
+      "test_top1": 54.02,
+      "avg_epoch_time_s": 3.2040577054023744,
+      "sparsity_ep1": {
+        "avg_nonzero_coords": 5.35947265625,
+        "pct_nonzero_coords": 5.35947265625,
+        "pct_active_samples": 94.033203125,
+        "dim_L": 100
+      }
+    },
+    {
+      "B": 10,
+      "best_val_top5": 87.62,
+      "test_top5": 86.86,
+      "test_top1": 53.12,
+      "avg_epoch_time_s": 3.2918643176555635,
+      "sparsity_ep1": {
+        "avg_nonzero_coords": 9.4583984375,
+        "pct_nonzero_coords": 9.4583984375,
+        "pct_active_samples": 94.892578125,
+        "dim_L": 100
+      }
+    },
+    {
+      "B": 50,
+      "best_val_top5": 87.6,
+      "test_top5": 86.72999999999999,
+      "test_top1": 54.32,
+      "avg_epoch_time_s": 3.3074718475341798,
+      "sparsity_ep1": {
+        "avg_nonzero_coords": 33.64013671875,
+        "pct_nonzero_coords": 33.64013671875,
+        "pct_active_samples": 96.7578125,
+        "dim_L": 100
+      }
+    }
+  ]
+}
