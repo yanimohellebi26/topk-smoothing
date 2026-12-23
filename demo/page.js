@@ -155,8 +155,13 @@ function courbeEps(id, H, { cle, max, graduations, unite, serie2, dessous }) {
   o += serie(cle, 2.5);
   // l'étiquette se met du côté opposé au trait du curseur
   const x = xEps(proche.eps, W), fin = x > W - 110 || (proche.eps > 1e-3 && xEps(etat.eps, W) > x + 1);
-  for (const k of [cle, serie2].filter(Boolean)) {
-    o += texte(x + (fin ? -12 : 12), Y(proche[k]) + (dessous ? 22 : -10), `${nb(proche[k])}${unite}`, 'b gras halo', fin ? 'end' : 'start');
+  const valeur = (k) => `${nb(proche[k])}${unite}`;
+  if (serie2 && Math.abs(Y(proche[serie2]) - Y(proche[cle])) < 18) {   // points presque confondus : une seule étiquette
+    o += texte(x + 12, Y(proche[cle]) - 20, `${valeur(cle)} et ${valeur(serie2)}`, 'b gras halo');
+  } else {
+    for (const k of [cle, serie2].filter(Boolean)) {
+      o += texte(x + (fin ? -12 : 12), Y(proche[k]) + (dessous ? 22 : -10), valeur(k), 'b gras halo', fin ? 'end' : 'start');
+    }
   }
   return { svg, W, Y, petit, o };
 }

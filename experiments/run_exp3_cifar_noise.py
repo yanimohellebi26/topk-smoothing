@@ -4,6 +4,8 @@ Compare Cross-Entropy (l_CE), Smoothed Hinge (Berrada et al., K=5, tau=1.0)
 et Noised Balanced (Garcin et al., K=5, eps=0.2, B=10) pour des taux de bruit
 intra-superclasse p in {0.0, 0.2, 0.4}, sur plusieurs seeds, en mesurant à la fois
 Top-5 accuracy (Table 4) et Top-1 accuracy (Table 7, cas mal spécifié).
+
+--losses et --eps permettent de relancer une partie de la grille, dans un autre --out-dir.
 """
 
 from __future__ import annotations
@@ -23,26 +25,36 @@ from src.losses import build_loss
 from src.models import build_model
 from src.trainer import seed_everything, train_and_evaluate
 
+OUT_PAR_DEFAUT = ROOT / "results" / "exp3_cifar_noise"
+EPS_PAR_DEFAUT = 0.2
+
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", default=str(ROOT / "data"))
-    parser.add_argument("--out-dir", default=str(ROOT / "results" / "exp3_cifar_noise"))
+    parser.add_argument("--out-dir", default=str(OUT_PAR_DEFAUT))
     parser.add_argument("--arch", default="resnet32")
     parser.add_argument("--epochs", type=int, default=80)
     parser.add_argument("--batch-size", type=int, default=128)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1])
     parser.add_argument("--noise-grid", type=float, nargs="+", default=[0.0, 0.2, 0.4])
+    parser.add_argument("--losses", nargs="+", choices=["ce", "berrada", "noised_bal"], default=["ce", "berrada", "noised_bal"])
+    parser.add_argument("--eps", type=float, default=EPS_PAR_DEFAUT, help="bruit de la perte lissée (noised_bal)")
     args = parser.parse_args()
 
     out_dir = Path(args.out_dir)
+    partiel = args.eps != EPS_PAR_DEFAUT or set(args.losses) != {"ce", "berrada", "noised_bal"}
+    if partiel and out_dir.resolve() == OUT_PAR_DEFAUT.resolve():
+        # Les noms de fichiers ne contiennent pas eps et le résumé serait écrasé.
+        parser.error("--eps ou --losses modifiés : indiquer un autre --out-dir")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     loss_configs = [
         ("ce", dict(name="ce")),
         ("berrada", dict(name="smooth_hinge", K=5, tau=1.0)),
-        ("noised_bal", dict(name="noised_bal", K=5, eps=0.2, B=10)),
+        ("noised_bal", dict(name="noised_bal", K=5, eps=args.eps, B=10)),
     ]
+    loss_configs = [(nom, cfg) for nom, cfg in loss_configs if nom in args.losses]
 
     aggregated = {}
 
@@ -80,6 +92,7 @@ def main():
                     extra_meta={
                         "arch": args.arch,
                         "loss": lname,
+                        "eps": lcfg.get("eps"),
                         "noise_prob": p,
                         "actual_noise_rate": data["actual_noise_rate"],
                         "seed": seed,
