@@ -1,0 +1,41 @@
+name: Tests
+
+on:
+  push:
+    branches: [main, portfolio-upgrade]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # Version CPU : les tests n'ont besoin ni de GPU ni de CIFAR-100.
+      - name: Dépendances
+        run: pip install torch torchvision numpy --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Pertes et modèles
+        working-directory: experiments
+        run: python tests/test_losses_and_models.py
+
+      - name: Page interactive, comparée à losses.py
+        working-directory: experiments
+        run: python tests/test_demo_js.py
+
+      - name: Options de l'expérience 3
+        working-directory: experiments
+        run: python tests/test_exp3_options.py

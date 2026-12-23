@@ -6,6 +6,11 @@ __pycache__/
 # CIFAR-100 : téléchargé automatiquement par torchvision au premier lancement
 experiments/data/
 
+# Captures d'écran et liaison locale de la démo
+.travail/
+.vercel/
+.env*
+
 # Fichiers auxiliaires LaTeX
 *.aux
 *.log

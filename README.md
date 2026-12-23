@@ -1,6 +1,10 @@
 # Lissage stochastique de la perte hinge top-K calibrée
 
+[![Tests](https://github.com/yanimohellebi26/topk-smoothing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yanimohellebi26/topk-smoothing/actions/workflows/ci.yml)
+
 Reproduction et ablations de l'article de Garcin, Servajean, Joly et Salmon, *Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification* (ICML 2022, [arXiv:2202.02193](https://arxiv.org/abs/2202.02193)). Projet de Master 2.
+
+**[Page interactive : topk-smoothing.vercel.app](https://topk-smoothing.vercel.app)**. Un curseur règle le bruit ε : la perte et son gradient se recalculent dans le navigateur, à côté des résultats mesurés.
 
 ![Synthèse des quatre expériences](slide_experimental_topk.png)
 
@@ -13,6 +17,7 @@ Reproduction et ablations de l'article de Garcin, Servajean, Joly et Salmon, *St
 | [`Guide complet - Stochastic smoothing top-K hinge loss.pdf`](Guide%20complet%20-%20Stochastic%20smoothing%20top-K%20hinge%20loss.pdf) | Explication de l'article en 56 pages : notions de base, définitions et propositions, preuves de l'annexe réécrites, lecture critique, questions d'oral avec réponses |
 | [`slide_experimental_topk.pdf`](slide_experimental_topk.pdf) | Slide 16:9 qui résume les résultats expérimentaux (source `.tex` et version PNG à côté) |
 | [`experiments/`](experiments/) | Code PyTorch, tests, résultats JSON bruts, figures et notebook |
+| [`demo/`](demo/) | Page interactive, sans dépendance ni étape de build |
 
 ## Expériences
 
@@ -35,9 +40,19 @@ Le détail de la structure du code et des scripts est dans [`experiments/README.
 pip install -r requirements.txt
 cd experiments
 python3 tests/test_losses_and_models.py   # vérifications mathématiques des pertes
+python3 tests/test_demo_js.py             # la perte de la page = losses.py (demande Node)
 python3 run_all.py                        # toutes les expériences, reprise automatique
 python3 plot_results.py                   # figures dans results/figures/
 python3 build_slide.py                    # régénère la slide à la racine
+python3 build_demo_data.py                # régénère demo/donnees.js depuis les JSON
+```
+
+L'expérience 3 accepte `--losses` et `--eps`, avec un dossier de sortie à part :
+
+```bash
+python3 run_exp3_cifar_noise.py --epochs 45 --losses noised_bal --eps 1.0 --seeds 0 1 2 --out-dir results/exp3_eps1
 ```
 
 CIFAR-100 est téléchargé par torchvision dans `experiments/data/` au premier lancement. Un GPU CUDA est nécessaire pour tenir des temps raisonnables.
+
+Pour ouvrir la page en local : `python3 -m http.server --directory demo`, puis <http://localhost:8000>.

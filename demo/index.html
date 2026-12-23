@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lissage de la perte top-K : une figure à manipuler</title>
+<meta name="description" content="Reproduction de Garcin et al. (ICML 2022). Réglez le bruit ε, voyez la perte top-K et son gradient changer, et comparez les résultats mesurés à l'entropie croisée.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Lissage de la perte top-K : une figure à manipuler">
+<meta property="og:description" content="Dans cette reproduction, la perte lissée ne bat pas l'entropie croisée. Les courbes et le calcul, à manipuler.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="evitement" href="#eps">Aller au réglage du bruit</a>
+
+<header class="page tete">
+  <h1>Lisser la perte top-K la rend apprenable. Elle ne bat pas pour autant l'entropie croisée.</h1>
+  <div class="chapeau">
+    <p>Reproduction d'un article d'ICML 2022 sur CIFAR‑100. Sur classes déséquilibrées, la perte lissée obtient <b class="bleu"><span data-valeur="lissee">65,7</span> %</b> de top-5 et l'entropie croisée <b><span data-valeur="ce">66,7</span> %</b>.</p>
+    <p class="liens"><a href="https://github.com/yanimohellebi26/topk-smoothing">Code et résultats</a> <a href="https://arxiv.org/abs/2202.02193">Article d'origine</a></p>
+  </div>
+</header>
+
+<main>
+<div class="planche">
+
+  <section class="page exemple" aria-labelledby="t1">
+    <h2 id="t1" class="invisible">La perte sur un exemple</h2>
+    <div class="reglages">
+      <label>K <input type="range" id="K" min="1" max="10" value="5"> <output id="K-val">5</output></label>
+      <label>B, nombre de tirages <input type="range" id="B" min="0" max="5" value="4"> <output id="B-val">10</output></label>
+      <label>Vraie classe <select id="y"></select></label>
+      <button type="button" id="tirer">Tirer un autre bruit</button>
+      <button type="button" id="remettre">Remettre les scores</button>
+    </div>
+
+    <div class="corps">
+      <figure>
+        <div class="toile" id="toile-exemple">
+          <svg id="fig-exemple" aria-hidden="true"></svg>
+          <div id="poignees" role="group" aria-label="Scores des 20 classes"></div>
+        </div>
+      </figure>
+      <div class="calcul">
+        <p class="formule" id="formule"></p>
+        <p id="phrase-lissee"></p>
+        <p class="formule" id="formule-ce"></p>
+        <p id="phrase-ce"></p>
+        <p class="note">Figure 1. Scores inventés pour une image, sur 20 classes de CIFAR-100. <strong>Tirez les barres.</strong> Un point bleu est un tirage : sa hauteur est le <span id="rang">6e</span> plus grand score une fois le bruit ajouté, sa colonne est la classe qui reçoit du gradient.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" aria-labelledby="t2">
+    <h2 id="t2">Sans bruit, le réseau n'apprend presque rien</h2>
+    <p class="lecture" id="lecture-eps"></p>
+    <div class="toile"><svg id="fig-eps" role="img" aria-label="Précision de test en top-5 et en top-1 selon epsilon"></svg></div>
+    <p class="note" id="legende-eps"></p>
+  </section>
+
+  <section class="page" aria-labelledby="t3">
+    <h2 id="t3">Chaque exemple ne corrige qu'une dizaine de classes sur 100</h2>
+    <div class="toile"><svg id="fig-nnz" role="img" aria-label="Nombre moyen de coordonnées non nulles du gradient selon epsilon"></svg></div>
+    <p class="note" id="legende-nnz"></p>
+  </section>
+
+  <section class="page" aria-labelledby="t4">
+    <h2 id="t4">Avec des étiquettes fausses, elle rejoint au mieux l'entropie croisée</h2>
+    <div class="toile"><svg id="fig-bruit" role="img" aria-label="Top-5 de test selon epsilon pour trois taux d'étiquettes fausses, avec l'entropie croisée en référence"></svg></div>
+    <p class="note" id="legende-bruit"></p>
+  </section>
+
+  <div class="axe">
+    <div class="page">
+      <div class="toile">
+        <svg id="fig-axe" aria-hidden="true"></svg>
+        <input type="range" id="eps" min="0" max="1000" step="5" aria-label="Bruit epsilon, échelle logarithmique">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page fixes">
+  <section aria-labelledby="t5">
+    <h2 id="t5">Sur classes déséquilibrées, elle reste derrière</h2>
+    <div class="toile"><svg id="fig-lt" role="img" aria-label="Top-5 macro de test par méthode sur CIFAR-100-LT"></svg></div>
+    <p class="note" id="legende-lt"></p>
+  </section>
+  <section aria-labelledby="t6">
+    <h2 id="t6">Son coût ne dépend pas de K</h2>
+    <div class="toile"><svg id="fig-temps" role="img" aria-label="Durée d'une époque selon K pour trois pertes"></svg></div>
+    <p class="note">Figure 6. Durée d'une époque de CIFAR-100, extrapolée du temps mesuré sur 35 lots de 64 images. DenseNet-BC 40-40, RTX 4070 Laptop, perte lissée avec B = 10.</p>
+  </section>
+</div>
+</main>
+
+<footer class="page">
+  <p>Une ou deux graines par point : un écart de quelques dixièmes ne prouve rien. À la figure 4, la valeur ε = 1, la meilleure en validation à la figure 2, n'a été essayée qu'avec 40 % d'étiquettes fausses.</p>
+  <p>Projet de Master 2 d'après Garcin, Servajean, Joly et Salmon, <cite>Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification</cite>, ICML 2022. Les courbes viennent des <a href="https://github.com/yanimohellebi26/topk-smoothing/tree/main/experiments/results">fichiers JSON du dépôt</a>. Polices : Archivo et un extrait de STIX, licence OFL ou dérivée.</p>
+</footer>
+
+<noscript><p class="page">Les figures sont calculées dans le navigateur : activez JavaScript, ou lisez les résultats dans le README du dépôt.</p></noscript>
+<script type="module" src="page.js"></script>
+</body>
+</html>

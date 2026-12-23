@@ -1,0 +1,110 @@
+@font-face { font-family: Archivo; src: url(polices/archivo.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Formule; src: url(polices/formule.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Formule; src: url(polices/formule-italique.woff2) format('woff2'); font-style: italic; font-display: swap; }
+/* ε et ≤ manquent à Archivo : on les prend dans la police des formules. */
+@font-face { font-family: Signes; src: url(polices/formule-italique.woff2) format('woff2'); unicode-range: U+3B5; }
+@font-face { font-family: Signes; src: url(polices/formule.woff2) format('woff2'); unicode-range: U+2264; }
+
+:root {
+  --noir: #000;
+  --bleu: #1a3cc8;
+  --gris-texte: #595959;
+  --gris-trait: #c9c9c9;
+  --gris-barre: #dedede;
+  --axe: 84px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--noir); font: 16px/1.5 Archivo, Signes, 'Helvetica Neue', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.page { max-width: 1328px; margin-inline: auto; padding-inline: 24px; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--bleu); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.bleu { color: var(--bleu); }
+.invisible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.evitement { position: absolute; left: 24px; top: -60px; background: #fff; padding: 8px; z-index: 5; }
+.evitement:focus { top: 8px; }
+
+/* En-tête */
+.tete { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: end; padding-block: 28px 22px; }
+h1 { margin: 0; font-size: 38px; line-height: 1.12; font-weight: 640; letter-spacing: -.018em; max-width: 21em; text-wrap: balance; }
+.chapeau p { margin: 0; }
+.chapeau .liens { margin-top: 6px; display: flex; gap: 20px; }
+
+/* Réglages de la figure 1 */
+.reglages { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding-block: 10px; border-block: 1px solid var(--noir); font-size: 15px; }
+.reglages label { display: inline-flex; align-items: center; gap: 10px; }
+.reglages output { min-width: 1.4em; font-weight: 640; }
+.reglages input { width: 110px; height: 28px; margin: 0; accent-color: var(--bleu); }
+select, button { font: inherit; color: inherit; background: #fff; border: 1px solid var(--noir); border-radius: 0; height: 34px; padding: 0 12px; cursor: pointer; }
+button:hover { background: #ededed; }
+button:active { background: var(--gris-barre); }
+
+/* Un élément atteint au clavier ne doit pas se cacher sous l'axe collé en bas. */
+.reglages *, #poignees div, footer a { scroll-margin-bottom: calc(var(--axe) + 16px); }
+
+/* Figures */
+figure { margin: 0; min-width: 0; }
+.toile { position: relative; user-select: none; -webkit-user-select: none; }
+svg { display: block; width: 100%; overflow: visible; }
+svg text { font-size: 13px; fill: var(--noir); }
+svg .doux { fill: var(--gris-texte); }
+svg .b { fill: var(--bleu); }
+svg .gras { font-weight: 640; }
+svg .halo { paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.corps { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 32px; padding-top: 12px; }
+.calcul { font-size: 15px; line-height: 1.45; }
+.calcul p { margin: 0 0 14px; }
+.calcul .formule { margin: 0 0 4px; font: 20px/1.4 Formule, 'STIX Two Text', 'Times New Roman', serif; }
+.calcul .formule.lissee, .formule .bleu { color: var(--bleu); }
+.formule sub { font-size: .68em; line-height: 0; }
+#poignees div { position: absolute; cursor: ns-resize; touch-action: pan-y; }
+#poignees div::after { content: ''; position: absolute; inset-inline: 0; top: var(--prise); height: 44px; margin-top: -22px; touch-action: none; }
+#poignees div:hover, #poignees .tenue { background: rgb(26 60 200 / .06); }
+
+section > h2, .fixes h2 { margin: 0 0 4px; font-size: 24px; line-height: 1.2; font-weight: 640; letter-spacing: -.01em; text-wrap: balance; }
+.planche > section + section { padding-top: 52px; }
+.lecture { margin: 0 0 8px; }
+.note { margin: 8px 0 0; max-width: 76ch; font-size: 14px; line-height: 1.45; color: var(--gris-texte); }
+.note strong { color: var(--noir); font-weight: 640; }
+
+/* L'axe ε : collé en bas de l'écran tant qu'une figure en dépend */
+.axe { position: sticky; bottom: 0; z-index: 3; margin-top: 28px; background: #fff; }
+.axe .toile { height: var(--axe); }
+.axe input { position: absolute; left: 0; top: 12px; height: 44px; margin: 0; background: none; appearance: none; cursor: ew-resize; touch-action: none; }
+.axe input::-webkit-slider-runnable-track { height: 44px; background: none; }
+.axe input::-moz-range-track { height: 44px; background: none; }
+.axe input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: 8px; border: 0; border-radius: 50%; background: var(--bleu); box-shadow: 0 0 0 3px #fff; }
+.axe input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--bleu); box-shadow: 0 0 0 3px #fff; }
+.axe input:focus-visible { outline: none; }
+.axe input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--noir); }
+.axe input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--noir); }
+
+.fixes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; padding-top: 64px; }
+footer { margin-top: 56px; padding-block: 20px 40px; font-size: 14px; color: var(--gris-texte); }
+footer p { max-width: 90ch; margin: 0 0 10px; }
+
+@media (max-width: 1080px) {
+  .tete { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  h1 { font-size: 34px; }
+  .corps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .calcul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .calcul .formule { grid-row: 1; }
+  .calcul .note { grid-column: 1 / -1; }
+  .fixes { grid-template-columns: minmax(0, 1fr); gap: 52px; }
+}
+@media (max-width: 600px) {
+  .page { padding-inline: 16px; }
+  .tete { padding-block: 18px 16px; }
+  h1 { font-size: 27px; }
+  .reglages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .reglages label { flex-wrap: wrap; column-gap: 8px; row-gap: 0; }
+  .reglages input { order: 3; width: 100%; height: 44px; }
+  .reglages label:nth-of-type(3) { grid-column: 1 / -1; }
+  .reglages select { flex: 1; }
+  select, button { height: 44px; padding-inline: 8px; }
+  .liens a { padding-block: 10px; }
+  .calcul { display: block; }
+  section > h2, .fixes h2 { font-size: 21px; }
+}
