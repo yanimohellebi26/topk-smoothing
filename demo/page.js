@@ -277,7 +277,7 @@ function legendes() {
   document.querySelector('[data-valeur=ce]').textContent = nb(D.methodes.ce.top5);
   $('legende-eps').textContent = `Figure 2. Précision sur le jeu de test de CIFAR-100, ResNet-32, K = 5, B = ${E.B}, ${E.epoques} époques, une graine par point.`;
   $('legende-nnz').textContent = `Figure 3. Coordonnées non nulles du gradient par exemple, en moyenne après la première époque des entraînements de la figure 2 (B = ${E.B}, une graine).`;
-  $('legende-bruit').textContent = `Figure 4. Top-5 de test, CIFAR-100, ResNet-32, ${donnees.bruit.epoques} époques, moyenne et écart-type sur ${donnees.bruit.niveaux[0].ce.graines} graines. En noir l'entropie croisée, qui n'a pas de paramètre ε ; en bleu la perte lissée (K = 5, B = 10), aux seules valeurs de ε essayées. Une étiquette fausse reste dans la même superclasse.`;
+  $('legende-bruit').textContent = `Figure 4. Top-5 de test, CIFAR-100, ResNet-32, ${donnees.bruit.epoques} époques, moyenne et écart-type sur ${donnees.bruit.niveaux[0].ce.graines} graines, ${donnees.bruit.niveaux[0].lissee[0].graines} pour ε = 0,2. En noir l'entropie croisée, qui n'a pas de paramètre ε ; en bleu la perte lissée (K = 5, B = 10), aux seules valeurs de ε essayées. Une étiquette fausse reste dans la même superclasse.`;
   const autres = ['noised_bal', 'noised_cos_only', 'noised_imbal_gumbel'].map((k) => D.methodes[k].top5);
   $('legende-lt').textContent = `Figure 5. Top-5 de test moyenné par classe, CIFAR-100-LT (facteur de déséquilibre 100), ResNet-32, ${D.epoques} époques, moyenne et écart-type sur ${D.graines} graines. Perte lissée à bruit gaussien, ε = 0,1 sur des scores cosinus, B = 5 ; ses trois autres variantes testées donnent ${nb(Math.min(...autres))} à ${nb(Math.max(...autres))} %.`;
 }

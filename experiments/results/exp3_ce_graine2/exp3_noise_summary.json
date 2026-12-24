@@ -1,0 +1,69 @@
+{
+  "arch": "resnet32",
+  "epochs": 45,
+  "results": {
+    "p00": {
+      "noise_prob": 0.0,
+      "methods": {
+        "ce": {
+          "test_top5_mean": 89.57000000000001,
+          "test_top5_std": 0.0,
+          "test_top1_mean": 65.27,
+          "test_top1_std": 0.0,
+          "val_top5_mean": 90.18,
+          "seeds": [
+            2
+          ],
+          "raw_top5": [
+            89.57000000000001
+          ],
+          "raw_top1": [
+            65.27
+          ]
+        }
+      }
+    },
+    "p02": {
+      "noise_prob": 0.2,
+      "methods": {
+        "ce": {
+          "test_top5_mean": 85.36,
+          "test_top5_std": 0.0,
+          "test_top1_mean": 59.39,
+          "test_top1_std": 0.0,
+          "val_top5_mean": 85.64,
+          "seeds": [
+            2
+          ],
+          "raw_top5": [
+            85.36
+          ],
+          "raw_top1": [
+            59.39
+          ]
+        }
+      }
+    },
+    "p04": {
+      "noise_prob": 0.4,
+      "methods": {
+        "ce": {
+          "test_top5_mean": 82.23,
+          "test_top5_std": 0.0,
+          "test_top1_mean": 54.09,
+          "test_top1_std": 0.0,
+          "val_top5_mean": 82.74000000000001,
+          "seeds": [
+            2
+          ],
+          "raw_top5": [
+            82.23
+          ],
+          "raw_top1": [
+            54.09
+          ]
+        }
+      }
+    }
+  }
+}
