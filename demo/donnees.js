@@ -61,11 +61,11 @@ export default {
    {
     "p": 0.0,
     "ce": {
-     "top5": 89.33,
-     "ecart5": 0.339,
-     "top1": 64.765,
-     "ecart1": 0.445,
-     "graines": 2
+     "top5": 89.41,
+     "ecart5": 0.277,
+     "top1": 64.933,
+     "ecart1": 0.429,
+     "graines": 3
     },
     "lissee": [
      {
@@ -75,17 +75,25 @@ export default {
       "top1": 54.41,
       "ecart1": 0.339,
       "graines": 2
+     },
+     {
+      "eps": 1.0,
+      "top5": 87.817,
+      "ecart5": 0.271,
+      "top1": 54.443,
+      "ecart1": 0.241,
+      "graines": 3
      }
     ]
    },
    {
     "p": 0.2,
     "ce": {
-     "top5": 85.225,
-     "ecart5": 0.106,
-     "top1": 58.855,
-     "ecart1": 0.049,
-     "graines": 2
+     "top5": 85.27,
+     "ecart5": 0.108,
+     "top1": 59.033,
+     "ecart1": 0.311,
+     "graines": 3
     },
     "lissee": [
      {
@@ -95,17 +103,25 @@ export default {
       "top1": 45.55,
       "ecart1": 0.141,
       "graines": 2
+     },
+     {
+      "eps": 1.0,
+      "top5": 84.89,
+      "ecart5": 0.044,
+      "top1": 51.597,
+      "ecart1": 0.335,
+      "graines": 3
      }
     ]
    },
    {
     "p": 0.4,
     "ce": {
-     "top5": 82.25,
-     "ecart5": 0.028,
-     "top1": 53.29,
-     "ecart1": 0.354,
-     "graines": 2
+     "top5": 82.243,
+     "ecart5": 0.023,
+     "top1": 53.557,
+     "ecart1": 0.525,
+     "graines": 3
     },
     "lissee": [
      {
@@ -118,11 +134,11 @@ export default {
      },
      {
       "eps": 1.0,
-      "top5": 82.31,
-      "ecart5": 0.17,
-      "top1": 46.595,
-      "ecart1": 0.884,
-      "graines": 2
+      "top5": 82.367,
+      "ecart5": 0.239,
+      "top1": 47.127,
+      "ecart1": 0.211,
+      "graines": 3
      }
     ]
    }

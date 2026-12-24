@@ -30,16 +30,24 @@ def construire() -> str:
     e1 = lire("exp1_eps_sparsity/exp1a_phase_summary.json")
     e2 = lire("exp2_B_and_time/exp2b_timing_vs_K_densenet40.json")
     e3 = lire("exp3_cifar_noise/exp3_noise_summary.json")
-    e3_eps1 = lire("exp3_cifar_noise/exp3_diag_eps1_and_120ep.json")["eps1_45ep_p04"]
+    e3_eps1 = lire("exp3_eps1/exp3_noise_summary.json")["results"]  # graines 0, 1, 2
+    e3_ce = lire("exp3_ce_graine2/exp3_noise_summary.json")["results"]  # troisième graine
     e4 = lire("exp4_longtail_ablations/exp4_longtail_summary.json")
 
     niveaux = []
     for cle, entree in e3["results"].items():
         ce, lis = entree["methods"]["ce"], entree["methods"]["noised_bal"]
-        lissee = [point(lis["raw_top5"], lis["raw_top1"], eps=0.2)]
-        if cle == "p04":
-            lissee.append(point([r["test_top5"] for r in e3_eps1], [r["test_top1"] for r in e3_eps1], eps=1.0))
-        niveaux.append({"p": entree["noise_prob"], "ce": point(ce["raw_top5"], ce["raw_top1"]), "lissee": lissee})
+        ce3, eps1 = e3_ce[cle]["methods"]["ce"], e3_eps1[cle]["methods"]["noised_bal"]
+        niveaux.append(
+            {
+                "p": entree["noise_prob"],
+                "ce": point(ce["raw_top5"] + ce3["raw_top5"], ce["raw_top1"] + ce3["raw_top1"]),
+                "lissee": [
+                    point(lis["raw_top5"], lis["raw_top1"], eps=0.2),
+                    point(eps1["raw_top5"], eps1["raw_top1"], eps=1.0),
+                ],
+            }
+        )
 
     donnees = {
         "epsilon": {
