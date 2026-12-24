@@ -50,6 +50,14 @@ Chaque chiffre se retrouve dans un fichier JSON de [`experiments/results/`](expe
 
 Le détail de la structure du code et des scripts est dans [`experiments/README.md`](experiments/README.md).
 
+## Limites
+
+- **Peu de graines.** Une seule pour les expériences 1 et 2, deux ou trois ensuite : un écart de quelques dixièmes de point ne veut rien dire.
+- **Un seul réseau pour les précisions**, un ResNet-32. DenseNet-BC 40-40 ne sert qu'à mesurer la parcimonie du gradient et le temps de calcul.
+- **Entraînements courts.** 40 à 45 époques pour les expériences 1 à 3, 200 pour CIFAR-100-LT. Un seul essai de 120 époques vérifie que l'image reste la même.
+- **CIFAR-100 seulement**, équilibré ou non. Les résultats ne disent rien de jeux de données plus grands ou naturellement déséquilibrés.
+- **Deux machines.** Une partie de l'expérience 3 a tourné sur une L40S, le reste sur une RTX 4070.
+
 ## Lancer
 
 ```bash
