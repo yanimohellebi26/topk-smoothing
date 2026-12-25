@@ -1,19 +1,21 @@
 import donnees from './donnees.js';
 import { bruitGaussien, entropieCroisee, perteLissee } from './perte.js';
+import textes from './textes.js';
 
+const T = textes[document.documentElement.lang] ?? textes.fr;
 const $ = (id) => document.getElementById(id);
 const NOIR = '#000', BLEU = '#1a3cc8', TRAIT = '#c9c9c9', BARRE = '#dedede';
 
 // ── Nombres ────────────────────────────────────────────────────────────────
 const nb = (x, d = 1) => {
   const t = Math.abs(x) < 0.5 * 10 ** -d ? 0 : x;
-  return t.toLocaleString('fr-FR', { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
+  return t.toLocaleString(T.nombres, { minimumFractionDigits: d, maximumFractionDigits: d }).replace('-', '−');
 };
-const nbEps = (e) => (e === 0 ? '0' : Number(e.toPrecision(2)).toLocaleString('fr-FR', { maximumFractionDigits: 6 }));
+const nbEps = (e) => (e === 0 ? '0' : Number(e.toPrecision(2)).toLocaleString(T.nombres, { maximumFractionDigits: 6 }));
+const pct = (x, d = 1) => nb(x, d) + T.pourcent;
 
 // ── État ───────────────────────────────────────────────────────────────────
-const CLASSES = ['érable', 'chêne', 'saule', 'pin', 'palmier', 'forêt', 'montagne', 'plaine', 'nuage', 'mer',
-  'renard', 'loup', 'ours', 'pomme', 'poire', 'orange', 'maison', 'château', 'pont', 'route'];
+const CLASSES = T.classes;
 const DEPART = [1.8, 3.1, 2.0, 1.4, -0.2, 2.7, 0.3, 0.6, -0.8, -1.2, -0.4, -0.9, -0.1, 0.9, 1.6, 0.2, -0.6, -1.0, -1.4, -0.5];
 const TIRAGES = [1, 2, 3, 5, 10, 50];
 const SCORE_MIN = -2, SCORE_MAX = 4.5;
@@ -85,10 +87,10 @@ function figureExemple(lis, ce) {
   // seuil et marge
   const ys = Y(lis.seuil), ym = Y(lis.seuil + 1);
   o += ligne(g, ys, W, ys, BLEU, 1.5);
-  o += texte(W, ys + (ys - ym > 20 ? 16 : 18), `seuil lissé ${nb(lis.seuil, 2)}`, 'b halo', 'end');
+  o += texte(W, ys + (ys - ym > 20 ? 16 : 18), T.seuil(nb(lis.seuil, 2)), 'b halo', 'end');
   if (ys - ym > 9) {
     o += ligne(g, ym, W, ym, BLEU, 1.5, 'stroke-dasharray="5 4"');
-    if (ys - ym > 20) o += texte(W, ym - 6, 'seuil + marge de 1', 'b halo', 'end');
+    if (ys - ym > 20) o += texte(W, ym - 6, T.seuilMarge, 'b halo', 'end');
   }
   // nuage des tirages
   const vus = {};
@@ -102,7 +104,7 @@ function figureExemple(lis, ce) {
     const x = g + (etat.y + 0.5) * col, y1 = Y(etat.scores[etat.y]);
     const droite = etat.y < L * 0.7;
     o += ligne(x, y1, x, ym, BLEU, 5);
-    o += texte(x + (droite ? 9 : -9), ym - 8, `perte ${nb(lis.perte, 2)}`, 'b gras halo', droite ? 'start' : 'end');
+    o += texte(x + (droite ? 9 : -9), ym - 8, T.perte(nb(lis.perte, 2)), 'b gras halo', droite ? 'start' : 'end');
   }
   // gradients
   const zero = bas + bandeNoms + bandeGrad / 2, demi = bandeGrad / 2 - 4;
@@ -114,7 +116,7 @@ function figureExemple(lis, ce) {
     const c = g + (j + 0.5) * col;
     o += barre(c - lb - 0.5, lb, lis.gradient[j], BLEU) + barre(c + 0.5, lb, ce.gradient[j], NOIR);
   }
-  o += texte(W, zero + demi - 14, 'gradient de la perte lissée', 'b halo', 'end') + texte(W, zero + demi + 2, "gradient de l'entropie croisée", 'halo', 'end');
+  o += texte(W, zero + demi - 14, T.gradientLissee, 'b halo', 'end') + texte(W, zero + demi + 2, T.gradientCe, 'halo', 'end');
   svg.innerHTML = o;
 
   // poignées
@@ -130,11 +132,11 @@ function phrases(lis, ce) {
   const sy = etat.scores[etat.y], L = CLASSES.length;
   $('formule').innerHTML = `<span class="bleu">max(0, 1 + ${nb(lis.seuil, 2)} − ${sy < 0 ? `(${nb(sy, 2)})` : nb(sy, 2)}) = ${nb(lis.perte, 2)}</span>`;
   $('phrase-lissee').innerHTML = lis.perte === 0
-    ? 'Perte lissée nulle : la vraie classe dépasse le seuil de plus d\'une marge, aucune classe ne bouge.'
-    : `Perte lissée : marge, plus seuil, moins score de la vraie classe. Son gradient touche <b class="bleu">${lis.nonNuls} classe${lis.nonNuls > 1 ? 's' : ''} sur ${L}</b>${etat.eps === 0 || etat.B + 1 > L ? '' : ` (au plus B + 1 = ${etat.B + 1})`}.`;
+    ? T.perteNulle
+    : T.phraseLissee(lis.nonNuls, L, etat.eps === 0 || etat.B + 1 > L ? 0 : etat.B + 1);
   $('formule-ce').innerHTML = `−log <i>p</i><sub><i>y</i></sub> = ${nb(ce.perte, 2)}`;
-  $('phrase-ce').innerHTML = `Entropie croisée des mêmes scores. Son gradient touche <b>${ce.nonNuls} classes sur ${L}</b>.`;
-  $('rang').textContent = `${etat.K + 1}e`;
+  $('phrase-ce').innerHTML = T.phraseCe(ce.nonNuls, L);
+  $('rang').textContent = T.rang(etat.K + 1);
 }
 
 // ── Figure 2 : précision selon ε ───────────────────────────────────────────
@@ -157,7 +159,7 @@ function courbeEps(id, H, { cle, max, graduations, unite, serie2, dessous }) {
   const x = xEps(proche.eps, W), fin = x > W - 110 || (proche.eps > 1e-3 && xEps(etat.eps, W) > x + 1);
   const valeur = (k) => `${nb(proche[k])}${unite}`;
   if (serie2 && Math.abs(Y(proche[serie2]) - Y(proche[cle])) < 18) {   // points presque confondus : une seule étiquette
-    o += texte(x + 12, Y(proche[cle]) - 20, `${valeur(cle)} et ${valeur(serie2)}`, 'b gras halo');
+    o += texte(x + 12, Y(proche[cle]) - 20, `${valeur(cle)} ${T.et} ${valeur(serie2)}`, 'b gras halo');
   } else {
     for (const k of [cle, serie2].filter(Boolean)) {
       o += texte(x + (fin ? -12 : 12), Y(proche[k]) + (dessous ? 22 : -10), valeur(k), 'b gras halo', fin ? 'end' : 'start');
@@ -167,19 +169,19 @@ function courbeEps(id, H, { cle, max, graduations, unite, serie2, dessous }) {
 }
 
 function figureEps() {
-  const f = courbeEps('fig-eps', 300, { cle: 'top5', max: 100, graduations: [0, 25, 50, 75, 100], unite: ' %', serie2: 'top1' });
+  const f = courbeEps('fig-eps', 300, { cle: 'top5', max: 100, graduations: [0, 25, 50, 75, 100], unite: T.pourcent, serie2: 'top1' });
   const x = xEps(0.045, f.W);
   f.o += texte(x - 8, f.Y(62), 'top-5', 'b halo', 'end') + texte(xEps(0.055, f.W) + 8, f.Y(24), 'top-1', 'b halo');
   f.svg.innerHTML = f.o;
   const p = plusProche(etat.eps, E.points);
-  $('lecture-eps').innerHTML = `Mesure la plus proche du curseur, ε = ${nbEps(p.eps)} : <b class="bleu">${nb(p.top5)} %</b> de top-5, <b class="bleu">${nb(p.top1)} %</b> de top-1.`;
+  $('lecture-eps').innerHTML = T.lectureEps(nbEps(p.eps), pct(p.top5), pct(p.top1));
 }
 
 // ── Figure 3 : coordonnées non nulles ──────────────────────────────────────
 function figureNnz() {
   const f = courbeEps('fig-nnz', 170, { cle: 'nonNuls', max: 14, graduations: [0, 5, 10], unite: '', dessous: true });
   const y = f.Y(E.B + 1);
-  f.o = ligne(MARGE.g, y, f.W - MARGE.d, y, BLEU, 1.5, 'stroke-dasharray="5 4"') + texte(MARGE.g + 4, y - 7, `borne B + 1 = ${E.B + 1}`, 'b halo') + f.o;
+  f.o = ligne(MARGE.g, y, f.W - MARGE.d, y, BLEU, 1.5, 'stroke-dasharray="5 4"') + texte(MARGE.g + 4, y - 7, T.borne(E.B + 1), 'b halo') + f.o;
   f.svg.innerHTML = f.o;
 }
 
@@ -193,8 +195,8 @@ function figureBruit() {
     const Y = (v) => i * h + 14 + (max - v) / (max - min) * (h - 34);
     for (const t of [70, 80, 90]) o += ligne(MARGE.g, Y(t), W - MARGE.d, Y(t), '#e6e6e6') + texte(MARGE.g - 8, Y(t) + 4, t, 'doux', 'end');
     o += ligne(MARGE.g, Y(n.ce.top5), W - MARGE.d, Y(n.ce.top5), NOIR, 2.5);
-    o += texte(MARGE.g + 4, Y(n.ce.top5) + 18, `${petit ? 'CE' : 'entropie croisée'} ${nb(n.ce.top5)} %`, 'gras halo');
-    o += texte(W - MARGE.d, Y(70) - 6, n.p === 0 ? (petit ? '0 % de faux' : 'aucune étiquette fausse') : `${nb(n.p * 100, 0)} % ${petit ? 'de faux' : "d'étiquettes fausses"}`, 'halo', 'end');
+    o += texte(MARGE.g + 4, Y(n.ce.top5) + 18, `${petit ? T.ceCourt : T.ce} ${pct(n.ce.top5)}`, 'gras halo');
+    o += texte(W - MARGE.d, Y(70) - 6, T.faux(n.p, pct(n.p * 100, 0), petit), 'halo', 'end');
     const pts = n.lissee.map((p) => [xEps(p.eps, W), Y(p.top5)]);
     if (pts.length > 1) o += trace(pts, BLEU, 2.5);
     n.lissee.forEach((p, k) => {
@@ -202,7 +204,7 @@ function figureBruit() {
       const actif = Math.abs(posEps(p.eps) - posEps(etat.eps)) < 0.03;
       o += ligne(x, Y(p.top5 - p.ecart5), x, Y(p.top5 + p.ecart5), BLEU, 2) + rond(x, y, actif ? 7 : 5, actif, BLEU);
       const gauche = pts.length > 1 && k === 0;   // laisse la place au segment vers le point suivant
-      o += texte(x + (gauche ? -12 : 12), y + (p.eps === 1 ? 20 : Math.max(5, Y(n.ce.top5) + 19 - y)), `${nb(p.top5)} %`, 'b gras halo', gauche ? 'end' : 'start');
+      o += texte(x + (gauche ? -12 : 12), y + (p.eps === 1 ? 20 : Math.max(5, Y(n.ce.top5) + 19 - y)), pct(p.top5), 'b gras halo', gauche ? 'end' : 'start');
     });
   });
   svg.innerHTML = o;
@@ -233,16 +235,13 @@ function figureAxe() {
 
 // ── Figures 5 et 6, sans ε ─────────────────────────────────────────────────
 function figureDesequilibre() {
-  const NOMS = {
-    logit_adj: 'Logit Adjustment', ldam_drw: 'LDAM-DRW', ce: 'Entropie croisée', focal: 'Focale', ldam: 'LDAM',
-    berrada: 'Berrada et al.', noised_imbal_gauss: 'Top-K lissée, déséquilibrée',
-  };
+  const NOMS = T.methodes;
   const M = donnees.desequilibre.methodes;
   const lignes = Object.keys(NOMS).sort((a, b) => M[b].top5 - M[a].top5);
   const pas = 34, { svg, W, petit } = toile('fig-lt', lignes.length * pas + 34);
   const g = petit ? 196 : 210, X = (v) => g + (v - 60) / 14 * (W - g - 16), bas = lignes.length * pas;
   let o = '';
-  for (const t of [60, 65, 70]) o += ligne(X(t), 0, X(t), bas, '#e6e6e6') + texte(X(t), bas + 18, `${t} %`, 'doux', 'middle');
+  for (const t of [60, 65, 70]) o += ligne(X(t), 0, X(t), bas, '#e6e6e6') + texte(X(t), bas + 18, pct(t, 0), 'doux', 'middle');
   o += ligne(X(M.ce.top5), 0, X(M.ce.top5), bas, NOIR, 1.5);
   lignes.forEach((k, i) => {
     const y = i * pas + pas / 2, m = M[k], lissee = k.startsWith('noised'), c = lissee ? BLEU : NOIR;
@@ -256,18 +255,18 @@ function figureDesequilibre() {
 }
 
 function figureTemps() {
-  const T = donnees.temps, H = 272, { svg, W } = toile('fig-temps', H);
+  const D = donnees.temps, H = 272, { svg, W } = toile('fig-temps', H);
   const X = (k) => 40 + (k - 5) / 45 * (W - 40 - 20), Y = (s) => H - 34 - s / 55 * (H - 50);
   let o = '';
   for (const t of [0, 20, 40]) o += ligne(40, Y(t), W - 20, Y(t), t ? '#e6e6e6' : NOIR) + texte(32, Y(t) + 4, t, 'doux', 'end');
-  o += texte(40, 12, 'secondes par époque', 'doux');
-  T.K.forEach((k) => { o += texte(X(k), H - 14, k === 5 ? 'K = 5' : k, 'doux', 'middle'); });
-  const serie = (s, c, l, plus) => trace(s.map((v, i) => [X(T.K[i]), Y(v)]), c, l, plus);
-  o += serie(T.berrada, NOIR, 2, 'stroke-dasharray="6 5"') + serie(T.ce, NOIR, 2.5) + serie(T.lissee, BLEU, 2.5);
-  o += texte(X(30), Y(T.berrada[3]) - 14, 'Berrada et al.', 'halo', 'end');
-  o += texte(X(50), Y(T.berrada[5]) - 10, `${nb(T.berrada[5])} s`, 'halo', 'end');
-  o += texte(X(50), Y(T.ce[5]) - 10, `entropie croisée ${nb(T.ce[5])} s`, 'gras halo', 'end');
-  o += texte(X(50), Y(T.lissee[5]) + 20, `perte lissée ${nb(T.lissee[5])} s`, 'b gras halo', 'end');
+  o += texte(40, 12, T.secondes, 'doux');
+  D.K.forEach((k) => { o += texte(X(k), H - 14, k === 5 ? 'K = 5' : k, 'doux', 'middle'); });
+  const serie = (s, c, l, plus) => trace(s.map((v, i) => [X(D.K[i]), Y(v)]), c, l, plus);
+  o += serie(D.berrada, NOIR, 2, 'stroke-dasharray="6 5"') + serie(D.ce, NOIR, 2.5) + serie(D.lissee, BLEU, 2.5);
+  o += texte(X(30), Y(D.berrada[3]) - 14, 'Berrada et al.', 'halo', 'end');
+  o += texte(X(50), Y(D.berrada[5]) - 10, `${nb(D.berrada[5])} s`, 'halo', 'end');
+  o += texte(X(50), Y(D.ce[5]) - 10, T.ceTemps(nb(D.ce[5])), 'gras halo', 'end');
+  o += texte(X(50), Y(D.lissee[5]) + 20, T.lisseeTemps(nb(D.lissee[5])), 'b gras halo', 'end');
   svg.innerHTML = o;
 }
 
@@ -275,11 +274,12 @@ function legendes() {
   const D = donnees.desequilibre;
   document.querySelector('[data-valeur=lissee]').textContent = nb(D.methodes.noised_imbal_gauss.top5);
   document.querySelector('[data-valeur=ce]').textContent = nb(D.methodes.ce.top5);
-  $('legende-eps').textContent = `Figure 2. Précision sur le jeu de test de CIFAR-100, ResNet-32, K = 5, B = ${E.B}, ${E.epoques} époques, une graine par point.`;
-  $('legende-nnz').textContent = `Figure 3. Coordonnées non nulles du gradient par exemple, en moyenne après la première époque des entraînements de la figure 2 (B = ${E.B}, une graine).`;
-  $('legende-bruit').textContent = `Figure 4. Top-5 de test, CIFAR-100, ResNet-32, ${donnees.bruit.epoques} époques, moyenne et écart-type sur ${donnees.bruit.niveaux[0].ce.graines} graines, ${donnees.bruit.niveaux[0].lissee[0].graines} pour ε = 0,2. En noir l'entropie croisée, qui n'a pas de paramètre ε ; en bleu la perte lissée (K = 5, B = 10), aux seules valeurs de ε essayées. Une étiquette fausse reste dans la même superclasse.`;
+  $('legende-eps').textContent = T.legendeEps(E);
+  $('legende-nnz').textContent = T.legendeNnz(E);
+  const [sansBruit] = donnees.bruit.niveaux;
+  $('legende-bruit').textContent = T.legendeBruit(donnees.bruit.epoques, sansBruit.ce.graines, sansBruit.lissee[0].graines);
   const autres = ['noised_bal', 'noised_cos_only', 'noised_imbal_gumbel'].map((k) => D.methodes[k].top5);
-  $('legende-lt').textContent = `Figure 5. Top-5 de test moyenné par classe, CIFAR-100-LT (facteur de déséquilibre 100), ResNet-32, ${D.epoques} époques, moyenne et écart-type sur ${D.graines} graines. Perte lissée à bruit gaussien, ε = 0,1 sur des scores cosinus, B = 5 ; ses trois autres variantes testées donnent ${nb(Math.min(...autres))} à ${nb(Math.max(...autres))} %.`;
+  $('legende-lt').textContent = T.legendeLt(D, nb(Math.min(...autres)), pct(Math.max(...autres)));
 }
 
 // ── Mise à jour ────────────────────────────────────────────────────────────
@@ -289,7 +289,7 @@ function selonEps() {
   figureExemple(lis, ce);
   phrases(lis, ce);
   figureAxe();
-  $('eps').setAttribute('aria-valuetext', `epsilon ${nbEps(etat.eps)}, perte lissée ${nb(lis.perte, 2)}, gradient sur ${lis.nonNuls} classes`);
+  $('eps').setAttribute('aria-valuetext', T.epsVocal(nbEps(etat.eps), nb(lis.perte, 2), lis.nonNuls));
 }
 function tout() {
   selonEps();
@@ -339,7 +339,7 @@ reglette.oninput = () => {
 CLASSES.forEach((c, j) => {
   const p = document.createElement('div');
   p.tabIndex = 0;
-  for (const [k, v] of Object.entries({ role: 'slider', 'aria-label': `Score de ${c}`, 'aria-orientation': 'vertical', 'aria-valuemin': SCORE_MIN, 'aria-valuemax': SCORE_MAX })) p.setAttribute(k, v);
+  for (const [k, v] of Object.entries({ role: 'slider', 'aria-label': T.scoreDe(c), 'aria-orientation': 'vertical', 'aria-valuemin': SCORE_MIN, 'aria-valuemax': SCORE_MAX })) p.setAttribute(k, v);
   const regler = (s) => { etat.scores[j] = Math.max(SCORE_MIN, Math.min(SCORE_MAX, s)); redessiner(); };
   p.onpointerdown = (e) => {
     const y = e.clientY - $('toile-exemple').getBoundingClientRect().top;
