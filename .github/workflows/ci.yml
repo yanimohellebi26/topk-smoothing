@@ -36,6 +36,9 @@ jobs:
         working-directory: experiments
         run: python tests/test_demo_js.py
 
+      - name: Pages française et anglaise
+        run: node demo/tests/langues.mjs
+
       - name: Options de l'expérience 3
         working-directory: experiments
         run: python tests/test_exp3_options.py

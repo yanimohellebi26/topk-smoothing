@@ -2,11 +2,11 @@
 
 [![Tests](https://github.com/yanimohellebi26/topk-smoothing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yanimohellebi26/topk-smoothing/actions/workflows/ci.yml)
 
-> **In English.** A PyTorch reproduction of Garcin et al. (ICML 2022), who smooth the top-K hinge loss so that a network can learn from it. The smoothing works as described: top-5 accuracy goes from 6.5% without noise to 87.0% with it, and the cost does not depend on K. In this reproduction, however, the loss does not beat cross-entropy: 65.7% against 66.7% on the imbalanced version of CIFAR-100. Accuracies come from a ResNet-32 with one to three seeds. [Move the noise slider yourself](https://topk-smoothing.vercel.app).
+> **In English.** A PyTorch reproduction of Garcin et al. (ICML 2022), who smooth the top-K hinge loss so that a network can learn from it. The smoothing works as described: top-5 accuracy goes from 6.5% without noise to 87.0% with it, and the cost does not depend on K. In this reproduction, however, the loss does not beat cross-entropy: 65.7% against 66.7% on the imbalanced version of CIFAR-100. Accuracies come from a ResNet-32 with one to three seeds. [Move the noise slider yourself](https://topk-smoothing.vercel.app/en/).
 
 Reproduction et ablations de l'article de Garcin, Servajean, Joly et Salmon, *Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification* (ICML 2022, [arXiv:2202.02193](https://arxiv.org/abs/2202.02193)). Projet de Master 2.
 
-**[Page interactive : topk-smoothing.vercel.app](https://topk-smoothing.vercel.app)**. Un curseur règle le bruit ε : la perte et son gradient se recalculent dans le navigateur, à côté des résultats mesurés.
+**[Page interactive : topk-smoothing.vercel.app](https://topk-smoothing.vercel.app)**. Un curseur règle le bruit ε : la perte et son gradient se recalculent dans le navigateur, à côté des résultats mesurés. La page existe aussi [en anglais](https://topk-smoothing.vercel.app/en/).
 
 ![Synthèse des quatre expériences](slide_experimental_topk.png)
 
@@ -58,6 +58,10 @@ Le détail de la structure du code et des scripts est dans [`experiments/README.
 - **CIFAR-100 seulement**, équilibré ou non. Les résultats ne disent rien de jeux de données plus grands ou naturellement déséquilibrés.
 - **Deux machines.** Une partie de l'expérience 3 a tourné sur une L40S, le reste sur une RTX 4070.
 
+## Figures reprises de l'article
+
+Les figures 1, 6 et 7 du guide PDF sont les figures 1, 2 et 3 de l'article de Garcin, Servajean, Joly et Salmon ([arXiv:2202.02193](https://arxiv.org/abs/2202.02193)), publié sur arXiv sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Elles restent sous cette licence. Les autres figures du dépôt ont été calculées pour ce projet.
+
 ## Lancer
 
 ```bash
@@ -65,6 +69,7 @@ pip install -r requirements.txt
 cd experiments
 python3 tests/test_losses_and_models.py   # vérifications mathématiques des pertes
 python3 tests/test_demo_js.py             # la perte de la page = losses.py (demande Node)
+node ../demo/tests/langues.mjs            # pages française et anglaise : même structure, mêmes textes
 python3 run_all.py                        # toutes les expériences, reprise automatique
 python3 plot_results.py                   # figures dans results/figures/
 python3 build_slide.py                    # régénère la slide à la racine

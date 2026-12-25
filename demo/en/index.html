@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoothing the top-K loss: a figure you can move</title>
+<meta name="description" content="A reproduction of Garcin et al. (ICML 2022). Set the noise ε, watch the top-K loss and its gradient change, and compare the measured results with cross-entropy.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Smoothing the top-K loss: a figure you can move">
+<meta property="og:description" content="In this reproduction, the smoothed loss does not beat cross-entropy. The curves and the computation, for you to move.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../icone.svg" type="image/svg+xml">
+<link rel="preload" href="../polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="canonical" href="https://topk-smoothing.vercel.app/en/">
+<link rel="alternate" hreflang="fr" href="https://topk-smoothing.vercel.app/">
+<link rel="alternate" hreflang="en" href="https://topk-smoothing.vercel.app/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://topk-smoothing.vercel.app/en/">
+<meta property="og:image" content="https://topk-smoothing.vercel.app/partage-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="evitement" href="#eps">Skip to the noise slider</a>
+
+<header class="page tete">
+  <h1>Smoothing makes the top‑K loss learnable. It still does not beat cross-entropy.</h1>
+  <div class="chapeau">
+    <p>A reproduction of an ICML 2022 paper on CIFAR‑100. On imbalanced classes, the smoothed loss reaches <b class="bleu"><span data-valeur="lissee">65.7</span>%</b> top-5 and cross-entropy <b><span data-valeur="ce">66.7</span>%</b>.</p>
+    <p class="liens"><a href="https://github.com/yanimohellebi26/topk-smoothing">Code and results</a> <a href="https://arxiv.org/abs/2202.02193">Original paper</a> <a href="../" hreflang="fr" lang="fr">Français</a></p>
+  </div>
+</header>
+
+<main>
+<div class="planche">
+
+  <section class="page exemple" aria-labelledby="t1">
+    <h2 id="t1" class="invisible">The loss on one example</h2>
+    <div class="reglages">
+      <label>K <input type="range" id="K" min="1" max="10" value="5"> <output id="K-val">5</output></label>
+      <label>B, number of draws <input type="range" id="B" min="0" max="5" value="4"> <output id="B-val">10</output></label>
+      <label>True class <select id="y"></select></label>
+      <button type="button" id="tirer">Draw new noise</button>
+      <button type="button" id="remettre">Reset the scores</button>
+    </div>
+
+    <div class="corps">
+      <figure>
+        <div class="toile" id="toile-exemple">
+          <svg id="fig-exemple" aria-hidden="true"></svg>
+          <div id="poignees" role="group" aria-label="Scores of the 20 classes"></div>
+        </div>
+      </figure>
+      <div class="calcul">
+        <p class="formule" id="formule"></p>
+        <p id="phrase-lissee"></p>
+        <p class="formule" id="formule-ce"></p>
+        <p id="phrase-ce"></p>
+        <p class="note">Figure 1. Made-up scores for one image, over 20 CIFAR-100 classes. <strong>Drag the bars.</strong> Each blue dot is one draw: its height is the <span id="rang">6th</span> largest score once noise is added, and its column is the class that receives gradient.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" aria-labelledby="t2">
+    <h2 id="t2">Without noise, the network learns almost nothing</h2>
+    <p class="lecture" id="lecture-eps"></p>
+    <div class="toile"><svg id="fig-eps" role="img" aria-label="Top-5 and top-1 test accuracy against epsilon"></svg></div>
+    <p class="note" id="legende-eps"></p>
+  </section>
+
+  <section class="page" aria-labelledby="t3">
+    <h2 id="t3">Each example corrects only about ten classes out of 100</h2>
+    <div class="toile"><svg id="fig-nnz" role="img" aria-label="Mean number of non-zero gradient coordinates against epsilon"></svg></div>
+    <p class="note" id="legende-nnz"></p>
+  </section>
+
+  <section class="page" aria-labelledby="t4">
+    <h2 id="t4">With wrong labels, it matches cross-entropy at best</h2>
+    <div class="toile"><svg id="fig-bruit" role="img" aria-label="Test top-5 against epsilon for three rates of wrong labels, with cross-entropy as the reference"></svg></div>
+    <p class="note" id="legende-bruit"></p>
+  </section>
+
+  <div class="axe">
+    <div class="page">
+      <div class="toile">
+        <svg id="fig-axe" aria-hidden="true"></svg>
+        <input type="range" id="eps" min="0" max="1000" step="5" aria-label="Noise epsilon, logarithmic scale">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="page fixes">
+  <section aria-labelledby="t5">
+    <h2 id="t5">On imbalanced classes, it stays behind</h2>
+    <div class="toile"><svg id="fig-lt" role="img" aria-label="Class-averaged test top-5 by method on CIFAR-100-LT"></svg></div>
+    <p class="note" id="legende-lt"></p>
+  </section>
+  <section aria-labelledby="t6">
+    <h2 id="t6">Its cost does not depend on K</h2>
+    <div class="toile"><svg id="fig-temps" role="img" aria-label="Duration of one epoch against K for three losses"></svg></div>
+    <p class="note">Figure 6. Duration of one CIFAR-100 epoch, extrapolated from the time measured on 35 batches of 64 images. DenseNet-BC 40-40, RTX 4070 Laptop, smoothed loss with B = 10.</p>
+  </section>
+</div>
+</main>
+
+<footer class="page">
+  <p>One to three seeds per point: a gap of a few tenths proves nothing. In figure 4, ε = 1 is the value selected on the validation set of the experiment in figure 2.</p>
+  <p>Master's project based on Garcin, Servajean, Joly and Salmon, <cite>Stochastic smoothing of the top-K calibrated hinge loss for deep imbalanced classification</cite>, ICML 2022. The curves come from the <a href="https://github.com/yanimohellebi26/topk-smoothing/tree/main/experiments/results">JSON files in the repository</a>. Fonts: Archivo and a subset of STIX, under the OFL or a derived licence.</p>
+</footer>
+
+<noscript><p class="page">The figures are computed in the browser: turn on JavaScript, or read the results in the repository's README.</p></noscript>
+<script type="module" src="../page.js"></script>
+</body>
+</html>
